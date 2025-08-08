@@ -112,12 +112,12 @@ public class SimpleTeleop extends LinearOpMode {
             // - - - Mecanum drive control - - - //
             // Control the robot's movement with the gamepad 1's sticks
             if(gamepad1.y){
-                speedFactor = 0.7;
+              //  speedFactor = 0.7;
             }
 
             // Gamepad1 A button to set to the super slow Mode
             if (gamepad1.a) {
-                speedFactor = 0.6;
+              //  speedFactor = 0.4;
             }
 
             // Gamepad1 B button to set to the super slow Mode
@@ -127,7 +127,7 @@ public class SimpleTeleop extends LinearOpMode {
 
             // Gamepad1 left_bumper to set the arm blocking down
             if (gamepad1.left_bumper) {
-               armControl.setHangServoSide();
+             //  armControl.setHangServoSide();
             }
 
             drive.setWeightedDrivePower(new Pose2d(
