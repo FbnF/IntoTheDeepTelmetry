@@ -117,7 +117,7 @@ public class SimpleTeleop extends LinearOpMode {
 
             // Gamepad1 A button to set to the super slow Mode
             if (gamepad1.a) {
-              //  speedFactor = 0.4;
+                speedFactor = 0.4;
             }
 
             // Gamepad1 B button to set to the super slow Mode
@@ -135,6 +135,22 @@ public class SimpleTeleop extends LinearOpMode {
                     -gamepad1.left_stick_x * speedFactor, // Strafing Left/right
                     -gamepad1.right_stick_x * speedFactor // Rotation
             ));
+
+            // gamepad1 y button will stop the Gripper power
+            if(gamepad1.y) {
+                GripperRollInInd=0;
+                gripper.gripperStopped();
+            }
+
+            if (gamepad2.left_stick_x > 0.2) {
+                gripper.gripperForward(gamepad2.left_stick_x); // Move gripper forward
+            } else if (gamepad2.left_stick_x < -0.2) {
+                gripper.gripperReverse(gamepad2.left_stick_x); // Move gripper backwards
+            } else {
+                if(GripperRollInInd==0){
+                    gripper.gripperStopped(); // Stop gripper movement
+                }
+            }
 
 
             // - - - Arm Control - - - /

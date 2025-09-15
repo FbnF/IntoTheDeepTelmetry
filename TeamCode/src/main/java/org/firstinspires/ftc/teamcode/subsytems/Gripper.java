@@ -18,6 +18,13 @@ public class Gripper {
     private Servo angler      = null;
     private Servo gripperholder = null;
 
+    private Servo gripperTest     = null;
+
+    private static final double Gripper_STOP = 0.5; //speed servo stopped
+    private static final double Gripper_FORWARD = 1.0; //full speed forward
+    private static final double Gripper_REVERSE = 0.0; //full speed backward
+
+
 
 
     // Gripper subsystem constants
@@ -70,7 +77,11 @@ public class Gripper {
         //gripperholder.setDirection(Servo.Direction.REVERSE);
         //Control Hub port 1
         angler = hwMap.get(Servo.class,"angler");
+
+        //Control Hub port 4
+        gripperTest = hwMap.get(Servo.class,"gripperTest"); //Exp Hub port 4
     }
+
 
     // Gripper open function
     public void setGripperOpen() {
@@ -132,6 +143,29 @@ public class Gripper {
         gripper.setPosition(pos_request);}
     public void setGripperHolderPosition(double pos_request) {
         gripperholder.setPosition(pos_request);}
+
+    // This is for Gripper Test with continuous mode
+
+    public void gripperReverse(double factor){
+        //makes new level by taking factor to adjust the right position
+        double newLevel = 0.5+factor*0.5;
+        //finding reverse control, between 0-0.5
+        newLevel= Math.min(0.5, Math.max(Gripper_REVERSE,newLevel));
+        //adjusts
+        gripperTest.setPosition(newLevel);
+
+    }
+    public void gripperForward(double factor){
+        //new level factor to adjust right position
+        double newLevel = factor*0.5+0.5;
+        //forward, between 0.5-1
+        newLevel = Math.min(Math.max(0.5,newLevel),Gripper_FORWARD);
+        //adjusts
+        gripperTest.setPosition(newLevel);
+    }
+    public void gripperStopped(){
+        gripperTest.setPosition(Gripper_STOP);
+    }
 
 
 }
