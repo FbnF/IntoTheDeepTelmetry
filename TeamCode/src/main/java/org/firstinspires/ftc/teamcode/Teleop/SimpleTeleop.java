@@ -117,7 +117,7 @@ public class SimpleTeleop extends LinearOpMode {
 
             // Gamepad1 A button to set to the super slow Mode
             if (gamepad1.a) {
-              //  speedFactor = 0.4;
+                speedFactor = 0.3;
             }
 
             // Gamepad1 B button to set to the super slow Mode
